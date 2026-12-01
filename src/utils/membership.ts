@@ -9,9 +9,7 @@ export const membershipStatusLabels: Record<MembershipStatus, string> = {
   none: "Нет абонемента",
 };
 
-export function getMembershipStatus(
-  membership: Membership | null,
-): MembershipStatus {
+export function getMembershipStatus(membership: Membership | null): MembershipStatus {
   if (!membership) {
     return "none";
   }
@@ -42,8 +40,7 @@ export function registerVisit(client: Client): Client {
     ...client,
     membership: {
       ...membership,
-      visitsLeft:
-        membership.visitsLeft === null ? null : membership.visitsLeft - 1,
+      visitsLeft: membership.visitsLeft === null ? null : membership.visitsLeft - 1,
     },
     visits: [getToday(), ...client.visits],
   };

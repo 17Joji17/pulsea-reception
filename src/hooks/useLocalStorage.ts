@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 
-export function useLocalStorage<T>(key: string, initialValue: T) {
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+  validate: (value: unknown) => value is T,
+) {
   const [value, setValue] = useState<T>(() => {
     try {
       const storedValue = localStorage.getItem(key);
@@ -9,7 +13,15 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
         return initialValue;
       }
 
-      return JSON.parse(storedValue) as T;
+      const parsedValue: unknown = JSON.parse(storedValue);
+
+      if (!validate(parsedValue)) {
+        console.warn(`Invalid localStorage data for key "${key}"`);
+
+        return initialValue;
+      }
+
+      return parsedValue;
     } catch (error) {
       console.warn(`Failed to read localStorage key "${key}"`, error);
 

@@ -121,25 +121,3 @@
     gap: 12px;
   }
 }
-
-.planTitle,
-.planDetails {
-  overflow-wrap: anywhere;
-}
-
-.plan:focus-within {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-@media (max-width: 375px) {
-  .plan {
-    display: grid;
-    grid-template-columns: 17px minmax(0, 1fr);
-    gap: 6px 10px;
-  }
-
-  .price {
-    grid-column: 2;
-  }
-}

@@ -1,9 +1,6 @@
 import { useState } from "react";
 import type { Client } from "../../types";
-import {
-  getMembershipStatus,
-  membershipStatusLabels,
-} from "../../utils/membership";
+import { getMembershipStatus, membershipStatusLabels } from "../../utils/membership";
 import styles from "./ClientList.module.css";
 
 interface ClientListProps {
@@ -12,20 +9,14 @@ interface ClientListProps {
   onSelectClient: (id: number) => void;
 }
 
-export default function ClientList({
-  clients,
-  selectedClientId,
-  onSelectClient,
-}: ClientListProps) {
+export default function ClientList({ clients, selectedClientId, onSelectClient }: ClientListProps) {
   const [search, setSearch] = useState("");
 
   const query = search.trim().toLowerCase();
   const phoneQuery = query.replace(/\D/g, "");
 
   const filteredClients = clients.filter((client) => {
-    const matchesName = client.name
-      .toLowerCase()
-      .includes(query);
+    const matchesName = client.name.toLowerCase().includes(query);
 
     const matchesPhone =
       /^[\d+\s()-]+$/.test(query) &&
@@ -70,9 +61,7 @@ export default function ClientList({
 
       <ul className={styles.list}>
         {filteredClients.map((client) => {
-          const status = getMembershipStatus(
-            client.membership,
-          );
+          const status = getMembershipStatus(client.membership);
 
           const initials = client.name
             .split(" ")
@@ -80,31 +69,22 @@ export default function ClientList({
             .slice(0, 2)
             .join("");
 
-          const isSelected =
-            selectedClientId === client.id;
+          const isSelected = selectedClientId === client.id;
 
           return (
             <li key={client.id}>
               <button
                 type="button"
-                className={`${styles.client} ${
-                  isSelected ? styles.selected : ""
-                }`}
+                className={`${styles.client} ${isSelected ? styles.selected : ""}`}
                 aria-pressed={isSelected}
                 onClick={() => onSelectClient(client.id)}
               >
-                <span className={styles.avatar}>
-                  {initials}
-                </span>
+                <span className={styles.avatar}>{initials}</span>
 
                 <span className={styles.info}>
-                  <span className={styles.name}>
-                    {client.name}
-                  </span>
+                  <span className={styles.name}>{client.name}</span>
 
-                  <span className={styles.phone}>
-                    {client.phone}
-                  </span>
+                  <span className={styles.phone}>{client.phone}</span>
                 </span>
 
                 <span

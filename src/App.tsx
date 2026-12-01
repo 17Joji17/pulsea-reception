@@ -1,10 +1,9 @@
 import { useRef, useState } from "react";
 import { clients as initialClients, plans } from "./data";
-import {
-  registerVisit,
-  sellMembership,
-} from "./utils/membership";
+import { registerVisit, sellMembership } from "./utils/membership";
+import { isClientArray } from "./utils/clientValidation";
 import { useLocalStorage } from "./hooks/useLocalStorage";
+import { useDateRefresh } from "./hooks/useDateRefresh";
 import ClientList from "./components/ClientList/ClientList";
 import ClientCard from "./components/ClientCard/ClientCard";
 import styles from "./App.module.css";
@@ -12,29 +11,21 @@ import styles from "./App.module.css";
 const STORAGE_KEY = "pulsea-reception-clients-v1";
 
 export default function App() {
-  const [clients, setClients] = useLocalStorage(
-    STORAGE_KEY,
-    initialClients,
-  );
+  useDateRefresh();
 
-  const [selectedClientId, setSelectedClientId] =
-    useState<number | null>(
-      clients[0]?.id ?? null,
-    );
+  const [clients, setClients] = useLocalStorage(STORAGE_KEY, initialClients, isClientArray);
+
+  const [selectedClientId, setSelectedClientId] = useState<number | null>(clients[0]?.id ?? null);
 
   const detailsRef = useRef<HTMLDivElement>(null);
 
-  const selectedClient = clients.find(
-    (client) => client.id === selectedClientId,
-  );
+  const selectedClient = clients.find((client) => client.id === selectedClientId);
 
   function handleSelectClient(clientId: number) {
     setSelectedClientId(clientId);
 
     if (window.matchMedia("(max-width: 700px)").matches) {
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       detailsRef.current?.scrollIntoView({
         behavior: reduceMotion ? "instant" : "smooth",
@@ -43,35 +34,45 @@ export default function App() {
     }
   }
 
-  function handleRegisterVisit(clientId: number) {
-    setClients((previousClients) =>
-      previousClients.map((client) =>
-        client.id === clientId
-          ? registerVisit(client)
-          : client,
-      ),
-    );
-  }
+  function handleRegisterVisit(clientId: number): boolean {
+    const client = clients.find((item) => item.id === clientId);
 
-  function handleSellMembership(
-    clientId: number,
-    planId: number,
-  ) {
-    const plan = plans.find(
-      (item) => item.id === planId,
-    );
+    if (!client) {
+      return false;
+    }
 
-    if (!plan) {
-      return;
+    const updatedClient = registerVisit(client);
+
+    if (updatedClient === client) {
+      return false;
     }
 
     setClients((previousClients) =>
-      previousClients.map((client) =>
-        client.id === clientId
-          ? sellMembership(client, plan)
-          : client,
-      ),
+      previousClients.map((item) => (item.id === clientId ? updatedClient : item)),
     );
+
+    return true;
+  }
+
+  function handleSellMembership(clientId: number, planId: number): boolean {
+    const client = clients.find((item) => item.id === clientId);
+    const plan = plans.find((item) => item.id === planId);
+
+    if (!client || !plan) {
+      return false;
+    }
+
+    const updatedClient = sellMembership(client, plan);
+
+    if (updatedClient === client) {
+      return false;
+    }
+
+    setClients((previousClients) =>
+      previousClients.map((item) => (item.id === clientId ? updatedClient : item)),
+    );
+
+    return true;
   }
 
   return (
@@ -98,9 +99,7 @@ export default function App() {
             <span>pulsea</span>
           </div>
 
-          <span className={styles.headerLabel}>
-            Ресепшен
-          </span>
+          <span className={styles.headerLabel}>Ресепшен</span>
         </div>
       </header>
 
@@ -117,10 +116,7 @@ export default function App() {
             onSelectClient={handleSelectClient}
           />
 
-          <div
-            ref={detailsRef}
-            className={styles.detailsContainer}
-          >
+          <div ref={detailsRef} className={styles.detailsContainer}>
             {selectedClient ? (
               <ClientCard
                 key={selectedClient.id}
@@ -133,10 +129,7 @@ export default function App() {
                 <div className={styles.placeholder}>
                   <h2>Выберите клиента</h2>
 
-                  <p>
-                    Информация об абонементе и посещениях
-                    появится здесь
-                  </p>
+                  <p>Информация об абонементе и посещениях появится здесь</p>
                 </div>
               </section>
             )}

@@ -5,30 +5,21 @@ interface VisitHistoryProps {
   visits: string[];
 }
 
-export default function VisitHistory({
-  visits,
-}: VisitHistoryProps) {
-  const sortedVisits = [...visits].sort(
-    (a, b) => b.localeCompare(a),
-  );
+export default function VisitHistory({ visits }: VisitHistoryProps) {
+  const sortedVisits = [...visits].sort((a, b) => b.localeCompare(a));
 
   return (
     <section className={styles.section}>
       <div className={styles.heading}>
         <h3>История посещений</h3>
 
-        <span className={styles.count}>
-          Всего: {visits.length}
-        </span>
+        <span className={styles.count}>Всего: {visits.length}</span>
       </div>
 
       {sortedVisits.length > 0 ? (
         <ul className={styles.list}>
           {sortedVisits.map((date, index) => (
-            <li
-              key={`${date}-${index}`}
-              className={styles.item}
-            >
+            <li key={`${date}-${index}`} className={styles.item}>
               <span className={styles.icon}>
                 <svg
                   width="16"
@@ -45,16 +36,11 @@ export default function VisitHistory({
                 </svg>
               </span>
 
-              <time
-                className={styles.date}
-                dateTime={date}
-              >
+              <time className={styles.date} dateTime={date}>
                 {formatDate(date)}
               </time>
 
-              <span className={styles.label}>
-                Посещение
-              </span>
+              <span className={styles.label}>Посещение</span>
             </li>
           ))}
         </ul>
@@ -62,9 +48,7 @@ export default function VisitHistory({
         <div className={styles.empty}>
           <p>Посещений пока нет</p>
 
-          <span>
-            Здесь будут отображаться посещения клиента
-          </span>
+          <span>Здесь будут отображаться посещения клиента</span>
         </div>
       )}
     </section>

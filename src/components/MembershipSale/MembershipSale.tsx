@@ -13,15 +13,10 @@ const priceFormatter = new Intl.NumberFormat("ru-RU", {
   maximumFractionDigits: 0,
 });
 
-export default function MembershipSale({
-  onSellMembership,
-}: MembershipSaleProps) {
-  const [selectedPlanId, setSelectedPlanId] =
-    useState<number | null>(null);
+export default function MembershipSale({ onSellMembership }: MembershipSaleProps) {
+  const [selectedPlanId, setSelectedPlanId] = useState<number | null>(null);
 
-  const selectedPlan = plans.find(
-    (plan) => plan.id === selectedPlanId,
-  );
+  const selectedPlan = plans.find((plan) => plan.id === selectedPlanId);
 
   return (
     <section className={styles.section}>
@@ -41,18 +36,12 @@ export default function MembershipSale({
         }}
       >
         <fieldset className={styles.plans}>
-          <legend className={styles.legend}>
-            Доступные тарифы
-          </legend>
+          <legend className={styles.legend}>Доступные тарифы</legend>
 
           {plans.map((plan) => (
             <label
               key={plan.id}
-              className={`${styles.plan} ${
-                selectedPlanId === plan.id
-                  ? styles.selected
-                  : ""
-              }`}
+              className={`${styles.plan} ${selectedPlanId === plan.id ? styles.selected : ""}`}
             >
               <input
                 type="radio"
@@ -63,26 +52,18 @@ export default function MembershipSale({
               />
 
               <span className={styles.planInfo}>
-                <span className={styles.planTitle}>
-                  {plan.title}
-                </span>
+                <span className={styles.planTitle}>{plan.title}</span>
 
                 <span className={styles.planDetails}>
                   {plan.visits === null
                     ? "Без ограничений"
-                    : `${plan.visits} ${
-                        plan.visits === 1
-                          ? "занятие"
-                          : "занятий"
-                      }`}
+                    : `${plan.visits} ${plan.visits === 1 ? "занятие" : "занятий"}`}
                   {" · "}
                   {plan.days} дней
                 </span>
               </span>
 
-              <span className={styles.price}>
-                {priceFormatter.format(plan.price)}
-              </span>
+              <span className={styles.price}>{priceFormatter.format(plan.price)}</span>
             </label>
           ))}
         </fieldset>
@@ -92,30 +73,18 @@ export default function MembershipSale({
             <div className={styles.summaryRow}>
               <span>Действует до</span>
 
-              <strong>
-                {formatDate(
-                  getEndDate(selectedPlan.days),
-                )}
-              </strong>
+              <strong>{formatDate(getEndDate(selectedPlan.days))}</strong>
             </div>
 
             <div className={styles.summaryRow}>
               <span>Стоимость</span>
 
-              <strong className={styles.total}>
-                {priceFormatter.format(
-                  selectedPlan.price,
-                )}
-              </strong>
+              <strong className={styles.total}>{priceFormatter.format(selectedPlan.price)}</strong>
             </div>
           </div>
         )}
 
-        <button
-          type="submit"
-          className={styles.sellButton}
-          disabled={!selectedPlan}
-        >
+        <button type="submit" className={styles.sellButton} disabled={!selectedPlan}>
           Продать
         </button>
       </form>

@@ -9,18 +9,11 @@ import styles from "./ClientCard.module.css";
 
 interface ClientCardProps {
   client: Client;
-  onRegisterVisit: (clientId: number) => void;
-  onSellMembership: (
-    clientId: number,
-    planId: number,
-  ) => void;
+  onRegisterVisit: (clientId: number) => boolean;
+  onSellMembership: (clientId: number, planId: number) => boolean;
 }
 
-export default function ClientCard({
-  client,
-  onRegisterVisit,
-  onSellMembership,
-}: ClientCardProps) {
+export default function ClientCard({ client, onRegisterVisit, onSellMembership }: ClientCardProps) {
   const [message, setMessage] = useState("");
 
   const initials = client.name
@@ -32,31 +25,35 @@ export default function ClientCard({
   const isActive = isMembershipActive(client.membership);
 
   function handleVisit() {
-    if (!isActive) {
-      return;
-    }
+    const success = onRegisterVisit(client.id);
 
-    onRegisterVisit(client.id);
-    setMessage("Посещение успешно зарегистрировано");
+    if (success) {
+      setMessage("Посещение успешно зарегистрировано");
+    } else {
+      setMessage("");
+    }
   }
 
   function handleSale(planId: number) {
     const plan = plans.find((item) => item.id === planId);
 
-    if (isActive || !plan) {
+    if (!plan) {
       return;
     }
 
-    onSellMembership(client.id, planId);
-    setMessage(`Абонемент «${plan.title}» успешно продан`);
+    const success = onSellMembership(client.id, planId);
+
+    if (success) {
+      setMessage(`Абонемент «${plan.title}» успешно продан`);
+    } else {
+      setMessage("");
+    }
   }
 
   return (
     <section className={styles.card}>
       <div className={styles.header}>
-        <div className={styles.avatar}>
-          {initials}
-        </div>
+        <div className={styles.avatar}>{initials}</div>
 
         <div className={styles.info}>
           <h2>{client.name}</h2>
@@ -65,18 +62,14 @@ export default function ClientCard({
         </div>
       </div>
 
-      <MembershipCard
-        membership={client.membership}
-      />
+      <MembershipCard membership={client.membership} />
 
       <div className={styles.actions}>
         <button
           type="button"
           className={styles.visitButton}
           disabled={!isActive}
-          aria-describedby={
-            !isActive ? "visit-hint" : undefined
-          }
+          aria-describedby={!isActive ? "visit-hint" : undefined}
           onClick={handleVisit}
         >
           <svg
@@ -92,15 +85,11 @@ export default function ClientCard({
           >
             <path d="M12 5v14M5 12h14" />
           </svg>
-
           Отметить посещение
         </button>
 
         {!isActive && (
-          <p
-            id="visit-hint"
-            className={styles.hint}
-          >
+          <p id="visit-hint" className={styles.hint}>
             Нет активного абонемента
           </p>
         )}
@@ -138,12 +127,7 @@ export default function ClientCard({
         </div>
       </div>
 
-      {!isActive && (
-        <MembershipSale
-          key={client.id}
-          onSellMembership={handleSale}
-        />
-      )}
+      {!isActive && <MembershipSale key={client.id} onSellMembership={handleSale} />}
 
       <VisitHistory visits={client.visits} />
     </section>

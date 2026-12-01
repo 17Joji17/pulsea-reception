@@ -47,31 +47,10 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 700px) {
-  .card {
-    padding: 16px;
-    gap: 20px;
-  }
-
-  .header {
-    gap: 12px;
-  }
-
-  .avatar {
-    width: 46px;
-    height: 46px;
-    font-size: 17px;
-  }
-
-  .info h2 {
-    font-size: 19px;
-  }
-}
-
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
 }
 
 .visitButton {
@@ -111,18 +90,11 @@
 }
 
 .hint {
+  margin-top: 8px;
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-secondary);
   text-align: center;
-}
-
-.actions {
-  gap: 0;
-}
-
-.hint {
-  margin-top: 8px;
 }
 
 .notification {
@@ -167,6 +139,27 @@
 
 .dismiss:hover {
   background: #bbf7d0;
+}
+
+@media (max-width: 700px) {
+  .card {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .header {
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 17px;
+  }
+
+  .info h2 {
+    font-size: 19px;
+  }
 }
 
 @media (max-width: 480px) {
