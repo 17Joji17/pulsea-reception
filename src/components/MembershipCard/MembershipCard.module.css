@@ -1,0 +1,145 @@
+.card {
+  padding: 20px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.plan {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.active {
+  color: #15803d;
+  background: var(--success-light);
+}
+
+.expired {
+  color: #b91c1c;
+  background: var(--danger-light);
+}
+
+.exhausted {
+  color: #92400e;
+  background: var(--warning-light);
+}
+
+.none {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.progress {
+  height: 7px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.25s ease;
+}
+
+.progressFill.active {
+  background: var(--success);
+}
+
+.progressFill.expired {
+  background: var(--danger);
+}
+
+.progressFill.exhausted {
+  background: var(--warning);
+}
+
+.empty {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .plan {
+    font-size: 18px;
+  }
+
+  .value {
+    font-size: 16px;
+  }
+
+  .details {
+    gap: 12px;
+  }
+}
+
+.planTitle,
+.planDetails {
+  overflow-wrap: anywhere;
+}
+
+.plan:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 375px) {
+  .plan {
+    display: grid;
+    grid-template-columns: 17px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+
+  .price {
+    grid-column: 2;
+  }
+}
